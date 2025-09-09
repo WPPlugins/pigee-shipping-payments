@@ -1,0 +1,18 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Pigee Shipping & Payments 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-25 00:00+0000\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: ChatGPT POT Generator\n"
+"X-Domain: pigee-shipping-payments\n"
+
+#: includes/class-pigeeshippingpayments-shipping-method.php
+msgid "To get your API key, create a free account at %1$sPigee%2$s. Select Store Connect and follow the instructions."
+msgstr ""
