@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Pigee Shipping & Payments
  * Description: Handles both shipping and payment gateway integrations via Pigee API for WooCommerce.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires Plugins: woocommerce
  * Author: Pigee Inc.
  * Author URI: https://www.pigeepost.com
@@ -42,9 +42,9 @@ function pigeeshippingpayments_initialize_plugin() {
 	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-fulfillment.php';
 	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/admin/admin-display-hooks.php';
 	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-hooks.php';
-	
+	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-product-sync.php';
 
-	// 🚚 Register shipping method
+	 // 🚚 Register shipping method
 	if ( class_exists( 'WC_Shipping_Method' ) ) {
 		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-rates.php';
 		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-shipping-method.php';
@@ -54,6 +54,8 @@ function pigeeshippingpayments_initialize_plugin() {
 			$methods['pigeeshippingpayments'] = 'PigeeShippingPayments_Shipping_Method';
 			return $methods;
 		} );
+		
+		new PigeeShippingPayments_Product_Sync();  // Load product sync class
 	}
 
 	// 💳 Register payment gateway

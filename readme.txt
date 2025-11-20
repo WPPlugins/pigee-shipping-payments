@@ -1,96 +1,102 @@
-=== Pigee Shipping & Payments ===
-Contributors: pigeepost  
-Tags: woocommerce, shipping, payment gateway, checkout blocks, pigee  
-Requires at least: 6.0  
-Tested up to: 6.8  
-Requires PHP: 7.4  
-Stable tag: 1.0.0  
-License: GPLv2 or later  
-License URI: https://www.gnu.org/licenses/gpl-2.0.html  
+	=== Pigee Shipping & Payments ===
+	Contributors: pigeepost  
+	Tags: woocommerce, shipping, payment gateway, checkout blocks, pigee  
+	Requires at least: 6.0  
+	Tested up to: 6.8  
+	Requires PHP: 7.4  
+	Stable tag: 1.0.1  
+	License: GPLv2 or later  
+	License URI: https://www.gnu.org/licenses/gpl-2.0.html  
 
-Pigee integration for WooCommerce – provide real-time shipping rates and payments at checkout.
+	Pigee integration for WooCommerce – provide real-time shipping rates and payments at checkout.
 
-== Description ==
+	== Description ==
 
-This plugin integrates the Pigee API to offer:
-- Dynamic shipping rates.
-- A custom payment gateway.
-- WooCommerce Checkout Blocks compatibility.
+	This plugin integrates the Pigee API to offer:
+	- Dynamic shipping rates.
+	- A custom payment gateway.
+	- WooCommerce Checkout Blocks compatibility.
 
-Watch the demo video below:
+	== Installation ==
 
-https://youtu.be/iIDnpQzK_TQ
+	1. Upload the plugin zip to your WordPress site via Plugins > Add New > Upload Plugin.
+	2. Activate the plugin.
+	3. Go to WooCommerce > Settings to configure shipping and payment settings.
+	   - You will need a Pigee API key. To get your API key, create a free account at https://account.pigeepost.com  
+	   - Select Store Connect in your Pigee account and follow the instructions.  
+	4. Ensure WooCommerce Blocks plugin is active (if using block-based checkout).
 
-== Installation ==
+	== Frequently Asked Questions ==
 
-1. Upload the plugin zip to your WordPress site via Plugins > Add New > Upload Plugin.
-2. Activate the plugin.
-3. Go to WooCommerce > Settings to configure shipping and payment settings.
-   - You will need a Pigee API key. To get your API key, create a free account at https://account.pigeepost.com  
-   - Select Store Connect in your Pigee account and follow the instructions.  
-4. Ensure WooCommerce Blocks plugin is active (if using block-based checkout).
+	= Is this plugin compatible with WooCommerce Checkout Blocks? =
+	Yes. This plugin supports both traditional and block-based checkout flows.
 
-== Frequently Asked Questions ==
+	= Do I need an API key from Pigee? =
+	Yes. Create a free account at https://account.pigeepost.com, then go to Store Connect in your account and follow the instructions to generate your key.
 
-= Is this plugin compatible with WooCommerce Checkout Blocks? =
-Yes. This plugin supports both traditional and block-based checkout flows.
+	== Screenshots ==
 
-= Do I need an API key from Pigee? =
-Yes. Create a free account at https://account.pigeepost.com, then go to Store Connect in your account and follow the instructions to generate your key.
+	1. Pigee Shipping option in checkout
+	2. Pigee Payment method in checkout
 
-== Screenshots ==
+	== External Services ==
 
-1. Pigee Payments option in WooCommerce Settings
-2. Pigee Shipping option in WooCommerce Settings
-3. Pigee Payments method at checkout
-4. Admin dashboard with WooCommerce orders
+	This plugin relies on external services provided by Pigee Inc. (pigeepost.com) in order to calculate shipping rates, validate API credentials, create and update orders, and process order fulfillment.
 
-== External Services ==
+	=== Services Used ===
+	The plugin communicates with the following external API endpoints:
 
-This plugin relies on external services provided by Pigee Inc. (pigeepost.com) in order to calculate shipping rates, validate API credentials, create and update orders, and process order fulfillment.
+	- https://api.pigeepost.com/api/v1/store/plugin/status – Update to plugin status
+	- https://api.pigeepost.com/api/v1/store/valid – validate API key
+	- https://api.pigeepost.com/api/v1/store/order/getcarriercost – calculate carrier shipping rates
+	- https://api.pigeepost.com/api/v1/store/order/create – used when a customer selects Pigee Shipping or Pigee Pay at checkout
+	- https://api.pigeepost.com/api/v1/store/order/statusupdate – update order status
+	- https://api.pigeepost.com/api/v1/store/order/fulfill – order fulfillment and tracking
+	- https://api.pigeepost.com/api/v1/store/product/sync – sync product details (weights, dimensions, SKU, price, etc.)
+	- https://api.pigeepost.com/api/v1/store/product/delete – remove product data when a product is deleted or unpublished
 
-=== Services Used ===
-The plugin communicates with the following external API endpoints:
+	For testing, the same endpoints may also be called on the staging domain:
+	- https://stagingapi.pigeepost.com
 
-- https://api.pigeepost.com/api/v1/store/plugin/status – Update to plugin status
-- https://api.pigeepost.com/api/v1/store/valid – validate API key
-- https://api.pigeepost.com/api/v1/store/order/getcarriercost – calculate carrier shipping rates
-- https://api.pigeepost.com/api/v1/store/order/create – used when a customer selects Pigee Shipping or Pigee Pay at checkout
-- https://api.pigeepost.com/api/v1/store/order/statusupdate – update order status
-- https://api.pigeepost.com/api/v1/store/order/fulfill – order fulfillment and tracking
+	=== What data is sent and when ===
+	- Store identifier and API key – sent when validating credentials
+	- Order details (products, quantities, weights, prices, shipping address, customer name, and contact information) – sent when calculating shipping rates, creating orders, or fulfilling shipments
+	- Shipment status updates – sent when confirming fulfillment or updating delivery information
 
-For testing, the same endpoints may also be called on the staging domain:
-- https://stagingapi.pigeepost.com
+	This data is transmitted securely to Pigee’s servers only when your store processes shipping rate requests, creates orders, or updates fulfillment. No data is shared outside of these actions.
 
-=== What data is sent and when ===
-- Store identifier and API key – sent when validating credentials
-- Order details (products, quantities, weights, prices, shipping address, customer name, and contact information) – sent when calculating shipping rates, creating orders, or fulfilling shipments
-- Shipment status updates – sent when confirming fulfillment or updating delivery information
+	=== Terms of Service and Privacy Policy ===
+	By using this plugin, you agree to Pigee’s terms:
+	Production:
+	- https://pigeepost.com/terms-conditions
+	- https://pigeepost.com/privacy-policy
 
-This data is transmitted securely to Pigee’s servers only when your store processes shipping rate requests, creates orders, or updates fulfillment. No data is shared outside of these actions.
+	Staging/Testing:
+	The staging environment (https://stagingapi.pigeepost.com) is used only for testing.  
+	It follows the same Terms of Service and Privacy Policy as the production site:  
+	- https://pigeepost.com/terms-conditions  
+	- https://pigeepost.com/privacy-policy
 
-=== Terms of Service and Privacy Policy ===
-By using this plugin, you agree to Pigee’s terms:
-Production:
-- https://pigeepost.com/terms-conditions
-- https://pigeepost.com/privacy-policy
+	== Changelog ==
 
-Staging/Testing:
-The staging environment (https://stagingapi.pigeepost.com) is used only for testing.  
-It follows the same Terms of Service and Privacy Policy as the production site:  
-- https://pigeepost.com/terms-conditions  
-- https://pigeepost.com/privacy-policy
+	= 1.0.0 =
+	* Initial release with block and classic checkout support.
+	
+	= 1.0.1 =
+	* Added support for product sync endpoint for better shipping rate accuracy.
+	* Resolved TypeError related to missing validation rules when syncing products.
+	* Enhanced logging for API requests and responses in both staging and production environments.
+	* Improved WooCommerce Blocks compatibility for shipping and payment methods.
+	* Minor UI fixes in checkout and settings screens.
 
-== Changelog ==
+	== Upgrade Notice ==
 
-= 1.0.0 =
-* Initial release with block and classic checkout support.
+	= 1.0.0 =
+	First release.
 
-== Upgrade Notice ==
+	= 1.0.1 =
+	This update improves API stability, fixes validation issues with product sync, and enhances checkout compatibility. Updating is recommended.
 
-= 1.0.0 =
-First release.
+	== License ==
 
-== License ==
-
-GPLv2 or later
+	GPLv2 or later

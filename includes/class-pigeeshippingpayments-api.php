@@ -56,7 +56,11 @@ class PigeeShippingPayments_API {
             'order'       => 'https://api.pigeepost.com/api/v1/store/order/create',
             'updateorder' => 'https://api.pigeepost.com/api/v1/store/order/statusupdate',
             'fulfillment' => 'https://api.pigeepost.com/api/v1/store/order/fulfill',
+			'product_sync' => 'https://api.pigeepost.com/api/v1/store/product/sync',
+			'product_delete' => 'https://api.pigeepost.com/api/v1/store/product/delete',
         ];
+
+
 
         $staging_endpoints = [
             'plugin_status'   => 'https://stagingapi.pigeepost.com/api/v1/store/plugin/status',
@@ -65,6 +69,8 @@ class PigeeShippingPayments_API {
             'order'       => 'https://stagingapi.pigeepost.com/api/v1/store/order/create',
             'updateorder' => 'https://stagingapi.pigeepost.com/api/v1/store/order/statusupdate',
             'fulfillment' => 'https://stagingapi.pigeepost.com/api/v1/store/order/fulfill',
+			'product_sync' => 'https://stagingapi.pigeepost.com/api/v1/store/product/sync',
+			'product_delete' => 'https://stagingapi.pigeepost.com/api/v1/store/product/delete',
         ];
 
         if ( 'live' === $this->api_mode ) {
@@ -116,6 +122,27 @@ class PigeeShippingPayments_API {
 
         return json_decode( $body, true );
     }
+
+	/**
+	 * Sync product sync - create/update.
+	 *
+	 * @param array $payload Product data.
+	 * @return array|false
+	 */
+	public function product_sync($payload) {
+		return $this->send_request('product_sync', $payload);
+	}
+
+	/**
+	 * Sync product delete.
+	 *
+	 * @param array $payload Product delete payload.
+	 * @return array|false
+	 */
+	public function product_delete($payload) {
+		return $this->send_request('product_delete', $payload);
+	}
+
 
     /**
      * Log API errors via WooCommerce logger (only when WP_DEBUG is true).
