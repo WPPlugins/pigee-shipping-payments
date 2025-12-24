@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name: Pigee Shipping & Payments
- * Description: Handles both shipping and payment gateway integrations via Pigee API for WooCommerce.
- * Version: 1.0.1
+ * Description: Handles both shipping, shipping insurance and payment gateway integrations via Pigee API for WooCommerce.
+ * Version: 1.0.2
  * Requires Plugins: woocommerce
  * Author: Pigee Inc.
  * Author URI: https://www.pigeepost.com
@@ -29,6 +29,27 @@ add_action( 'before_woocommerce_init', function() {
 
 // 🧠 Init plugin after WooCommerce is loaded
 add_action( 'plugins_loaded', 'pigeeshippingpayments_initialize_plugin', 10 );
+add_action( 'plugins_loaded', 'pigeeinsurance_initialize_plugin', 11 );
+
+/**
+ * Initializes the Pigee Insurance.
+ *
+ * @return void
+ */
+function pigeeinsurance_initialize_plugin() {
+	// 🧱 Insurance Checkout Block (MUST load on init, very early)	
+	if (class_exists('WooCommerce')) {
+        // Load insurance files
+        require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'blocks/class-pigee-insurance-block.php';
+        require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigee-insurance-hooks.php';
+        
+        // Initialize immediately
+        Pigee_Insurance_Checkout_Block::init();
+        Pigee_Insurance_Hooks::init();
+    } else {
+        error_log('❌ WooCommerce not loaded yet');
+    }
+}
 
 /**
  * Initializes the Pigee Shipping Payments plugin.
@@ -55,7 +76,7 @@ function pigeeshippingpayments_initialize_plugin() {
 			return $methods;
 		} );
 		
-		new PigeeShippingPayments_Product_Sync();  // Load product sync class
+		new PigeeShippingPayments_Product_Sync();  // Load product sync class		
 	}
 
 	// 💳 Register payment gateway
@@ -68,11 +89,11 @@ function pigeeshippingpayments_initialize_plugin() {
 			$gateways[] = 'PigeeShippingPayments_Gateway';
 			return $gateways;
 		} );
-
+		
 		// 🧱 Register blocks payment gateway.
 		add_action( 'woocommerce_blocks_loaded', function () {
 			require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'blocks/class-pigeeshippingpayments-gateway-blocks.php';
-
+			
 			add_action( 'woocommerce_blocks_payment_method_type_registration', function ( Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry $registry ) {
 				$registry->register( new PigeeShippingPayments_Gateway_Blocks() );
 			} );

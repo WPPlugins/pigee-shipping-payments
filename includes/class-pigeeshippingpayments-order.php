@@ -211,7 +211,23 @@ class PigeeShippingPayments_Order {
 				'meta_data'     => $meta_data,
 			];
 		}
-						
+		
+		$insurance = false;
+		$insurance_fee_name  = '';
+		$insurance_req_id = '';
+		$insurance_fee_total = 0;
+		foreach ( $order->get_items( 'fee' ) as $fee ) {
+			// Identify insurance fee
+			if ( stripos( $fee->get_name(), 'Insurance Coverage' ) !== false ) {				
+				//$insurance_fee_name  = trim($fee->get_name());
+				$insurance_fee_name        = $order->get_meta( '_pigee_insurance_code' );
+				$insurance_req_id        = $order->get_meta( '_pigee_insurance_request_id' );
+				$insurance_fee_total = $fee->get_total();
+				$insurance = true;
+				break;
+			}
+		}
+		
         return [
 			'order_from' => 'wp',
 			'shop_url'  => get_bloginfo('url'),
@@ -221,7 +237,12 @@ class PigeeShippingPayments_Order {
 			"carrier_request_id" => $shipping_data['meta_data']['carrier_request_id'] ?? '',
 			"carrier_id" =>  $shipping_data['meta_data']['carrier_id'] ?? '',
 			"includeitemvalue" => true,
-			"insurance" => false,
+			"insurance" => $insurance,
+			"insurance_details" => [
+				"request_id" => $insurance_req_id,
+				"key" => $insurance_fee_name,
+				"cost" => $insurance_fee_total
+			],
 			'packing_fee'    => [
 				'available'    => false,
 				'cost' => 0, 

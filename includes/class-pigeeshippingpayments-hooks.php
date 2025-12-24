@@ -16,13 +16,15 @@ add_action('rest_api_init', function () {
         'methods'             => 'POST',
         'callback'            => 'pigee_handle_payment_webhook',
         'permission_callback' => 'pigee_verify_webhook_request',
-    ]);
+    ]);	
 });
 
 add_action('woocommerce_order_status_processing', 'pigee_sync_confirmed_order');
 add_action('woocommerce_order_status_completed', 'pigee_sync_confirmed_order');
 add_action('woocommerce_order_status_cancelled', 'pigee_sync_cancelled_order');
 add_action('woocommerce_order_status_deleted', 'pigee_sync_cancelled_order');
+
+
 
 /**
  * Verifies incoming webhook using a shared secret (via header).
@@ -187,3 +189,4 @@ function pigee_sync_confirmed_order($order_id) {
 	}
 	
 }
+

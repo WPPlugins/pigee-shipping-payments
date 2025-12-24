@@ -58,6 +58,7 @@ class PigeeShippingPayments_API {
             'fulfillment' => 'https://api.pigeepost.com/api/v1/store/order/fulfill',
 			'product_sync' => 'https://api.pigeepost.com/api/v1/store/product/sync',
 			'product_delete' => 'https://api.pigeepost.com/api/v1/store/product/delete',
+			'getinsurance' => 'https://api.pigeepost.com/api/v1/store/getinsurance',
         ];
 
 
@@ -71,6 +72,7 @@ class PigeeShippingPayments_API {
             'fulfillment' => 'https://stagingapi.pigeepost.com/api/v1/store/order/fulfill',
 			'product_sync' => 'https://stagingapi.pigeepost.com/api/v1/store/product/sync',
 			'product_delete' => 'https://stagingapi.pigeepost.com/api/v1/store/product/delete',
+			'getinsurance' => 'https://stagingapi.pigeepost.com/api/v1/store/getinsurance',
         ];
 
         if ( 'live' === $this->api_mode ) {
