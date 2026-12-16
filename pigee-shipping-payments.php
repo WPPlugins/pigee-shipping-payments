@@ -1,15 +1,21 @@
 <?php
 /**
  * Plugin Name: Pigee Shipping & Payments
- * Description: Handles both shipping, shipping insurance and payment gateway integrations via Pigee API for WooCommerce.
- * Version: 1.0.2
+ * Plugin URI: https://www.pigeepost.com/
+ * Description: Live delivery prices, payments and an optional marketplace mode for WooCommerce, through your Pigee account.
+ * Version: 2.0.0
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * Requires Plugins: woocommerce
  * Author: Pigee Inc.
  * Author URI: https://www.pigeepost.com
  * Text Domain: pigee-shipping-payments
  * Domain Path: /languages
- * License: GPL2
+ * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
+ * WC requires at least: 9.0
+ * WC tested up to: 11.3
+ *
  * @package PigeeShippingPayments
  */
 
@@ -17,86 +23,68 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define('PIGEESHIPPINGPAYMENTS_PLUGIN_URL', plugin_dir_url(__FILE__));
-define('PIGEESHIPPINGPAYMENTS_PLUGIN_PATH', plugin_dir_path(__FILE__));
+define( 'PIGEE_SP_VERSION', '2.0.0' );
+define( 'PIGEE_SP_FILE', __FILE__ );
+define( 'PIGEE_SP_PATH', plugin_dir_path( __FILE__ ) );
+define( 'PIGEE_SP_URL', plugin_dir_url( __FILE__ ) );
 
-// 🔌 Declare compatibility with WooCommerce Blocks (MUST be before usage)
-add_action( 'before_woocommerce_init', function() {
-	if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
-		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+add_action(
+	'before_woocommerce_init',
+	static function () {
+		if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+		}
 	}
-} );
-
-// 🧠 Init plugin after WooCommerce is loaded
-add_action( 'plugins_loaded', 'pigeeshippingpayments_initialize_plugin', 10 );
-add_action( 'plugins_loaded', 'pigeeinsurance_initialize_plugin', 11 );
+);
 
 /**
- * Initializes the Pigee Insurance.
- *
- * @return void
+ * Loads the plugin once WooCommerce is there.
  */
-function pigeeinsurance_initialize_plugin() {
-	// 🧱 Insurance Checkout Block (MUST load on init, very early)	
-	if (class_exists('WooCommerce')) {
-        // Load insurance files
-        require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'blocks/class-pigee-insurance-block.php';
-        require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigee-insurance-hooks.php';
-        
-        // Initialize immediately
-        Pigee_Insurance_Checkout_Block::init();
-        Pigee_Insurance_Hooks::init();
-    } else {
-        error_log('❌ WooCommerce not loaded yet');
-    }
-}
+function pigee_sp_load() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+	foreach ( array( 'settings', 'logger', 'api', 'packer', 'shipping-method', 'gateway', 'orders', 'insurance', 'marketplace', 'courier', 'pay-methods', 'admin' ) as $pigee_sp_file ) {
+		require_once PIGEE_SP_PATH . 'includes/class-pigee-sp-' . $pigee_sp_file . '.php';
+	}
+	// On init, so WooCommerce's shipping zones are ready when 1.x settings are carried over.
+	add_action( 'init', array( 'Pigee_SP_Settings', 'maybe_upgrade' ), 5 );
+	Pigee_SP_Orders::init();
+	Pigee_SP_Insurance::init();
+	Pigee_SP_Marketplace::init();
+	Pigee_SP_Courier::init();
+	Pigee_SP_Pay_Methods::init();
+	Pigee_SP_Admin::init();
 
-/**
- * Initializes the Pigee Shipping Payments plugin.
- *
- * @return void
- */
-function pigeeshippingpayments_initialize_plugin() {
-	// Load core classes.
-	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/functions-pigeeshippingpayments.php';
-	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-api.php';
-	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-fulfillment.php';
-	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/admin/admin-display-hooks.php';
-	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-hooks.php';
-	require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-product-sync.php';
-
-	 // 🚚 Register shipping method
-	if ( class_exists( 'WC_Shipping_Method' ) ) {
-		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-rates.php';
-		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-shipping-method.php';
-		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/admin/pigeeshippingpayments-admin.php';
-
-		add_filter( 'woocommerce_shipping_methods', function ( $methods ) {
-			$methods['pigeeshippingpayments'] = 'PigeeShippingPayments_Shipping_Method';
+	add_filter(
+		'woocommerce_shipping_methods',
+		static function ( $methods ) {
+			$methods['pigeeshippingpayments'] = 'Pigee_SP_Shipping_Method';
 			return $methods;
-		} );
-		
-		new PigeeShippingPayments_Product_Sync();  // Load product sync class		
-	}
-
-	// 💳 Register payment gateway
-	if ( class_exists( 'WC_Payment_Gateway' ) ) {
-		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-order.php';
-		require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'includes/class-pigeeshippingpayments-gateway.php';		
-
-		// Register classic checkout gateway.
-		add_filter( 'woocommerce_payment_gateways', function ( $gateways ) {
-			$gateways[] = 'PigeeShippingPayments_Gateway';
+		}
+	);
+	add_filter(
+		'woocommerce_payment_gateways',
+		static function ( $gateways ) {
+			$gateways[] = 'Pigee_SP_Gateway';
 			return $gateways;
-		} );
-		
-		// 🧱 Register blocks payment gateway.
-		add_action( 'woocommerce_blocks_loaded', function () {
-			require_once PIGEESHIPPINGPAYMENTS_PLUGIN_PATH . 'blocks/class-pigeeshippingpayments-gateway-blocks.php';
-			
-			add_action( 'woocommerce_blocks_payment_method_type_registration', function ( Automattic\WooCommerce\Blocks\Payments\PaymentMethodRegistry $registry ) {
-				$registry->register( new PigeeShippingPayments_Gateway_Blocks() );
-			} );
-		} );
-	}
+		}
+	);
+	add_action(
+		'woocommerce_blocks_payment_method_type_registration',
+		static function ( $registry ) {
+			require_once PIGEE_SP_PATH . 'includes/class-pigee-sp-blocks-payment.php';
+			$registry->register( new Pigee_SP_Blocks_Payment() );
+		}
+	);
 }
+add_action( 'plugins_loaded', 'pigee_sp_load', 11 );
+
+register_activation_hook(
+	__FILE__,
+	static function () {
+		// The setup page opens once after activation (see Pigee_SP_Admin).
+		set_transient( 'pigee_sp_activated', 1, 60 );
+	}
+);

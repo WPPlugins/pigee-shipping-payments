@@ -1,18 +1,1057 @@
+# Copyright (C) 2026 Pigee Inc.
+# This file is distributed under the GPLv2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Pigee Shipping & Payments 1.0.0\n"
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-25 00:00+0000\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: \n"
-"Language-Team: \n"
-"Language: \n"
+"Project-Id-Version: Pigee Shipping & Payments 2.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/pigee-shipping-payments\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: ChatGPT POT Generator\n"
+"POT-Creation-Date: 2026-12-15T20:16:35+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: pigee-shipping-payments\n"
 
-#: includes/class-pigeeshippingpayments-shipping-method.php
-msgid "To get your API key, create a free account at %1$sPigee%2$s. Select Store Connect and follow the instructions."
+#. Plugin Name of the plugin
+#: pigee-shipping-payments.php
+#: includes/view-admin-page.php:40
+msgid "Pigee Shipping & Payments"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: pigee-shipping-payments.php
+msgid "https://www.pigeepost.com/"
+msgstr ""
+
+#. Description of the plugin
+#: pigee-shipping-payments.php
+msgid "Live delivery prices, payments and an optional marketplace mode for WooCommerce, through your Pigee account."
+msgstr ""
+
+#. Author of the plugin
+#: pigee-shipping-payments.php
+msgid "Pigee Inc."
+msgstr ""
+
+#. Author URI of the plugin
+#: pigee-shipping-payments.php
+msgid "https://www.pigeepost.com"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:48
+#: includes/class-pigee-sp-marketplace.php:424
+#: includes/class-pigee-sp-orders.php:670
+msgid "Pigee"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:78
+msgid "Settings"
+msgstr ""
+
+#. translators: %s: link to the setup page
+#: includes/class-pigee-sp-admin.php:116
+msgid "Pigee Shipping & Payments is not connected yet. <a href=\"%s\">Finish the setup</a>."
+msgstr ""
+
+#. translators: %d: number of products
+#: includes/class-pigee-sp-admin.php:127
+msgid "%d product has no weight or size, so Pigee prices its delivery with your default box:"
+msgid_plural "%d products have no weight or size, so Pigee prices their delivery with your default box:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-pigee-sp-admin.php:142
+msgid "Pigee: who gets what"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:161
+msgid "The shop itself"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:168
+#: includes/class-pigee-sp-marketplace.php:46
+msgid "Pigee merchant"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:175
+msgid "Free domestic delivery"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:177
+msgid "As the merchant has set"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:178
+msgid "Never for this product"
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:216
+#: includes/class-pigee-sp-courier.php:297
+#: includes/class-pigee-sp-courier.php:330
+#: includes/class-pigee-sp-marketplace.php:688
+#: includes/class-pigee-sp-marketplace.php:708
+#: includes/class-pigee-sp-marketplace.php:771
+msgid "Not allowed."
+msgstr ""
+
+#: includes/class-pigee-sp-admin.php:297
+msgid "Merchant dashboard"
+msgstr ""
+
+#: includes/class-pigee-sp-api.php:35
+msgid "No Pigee API key has been saved."
+msgstr ""
+
+#: includes/class-pigee-sp-blocks-payment.php:63
+#: includes/class-pigee-sp-gateway.php:24
+#: includes/class-pigee-sp-gateway.php:29
+#: includes/class-pigee-sp-gateway.php:53
+#: assets/js/blocks-payment.js:9
+msgid "Pigee Pay"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:33
+msgid "My own courier where it covers the address, the Pigee network elsewhere"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:34
+msgid "My own courier first, then the cheapest"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:35
+msgid "Pigee network only"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:86
+msgid "Pigee could not save your courier choice. Please try again."
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:115
+msgid "Local courier"
+msgstr ""
+
+#. translators: 1: courier business name, 2: when it arrives, for example "about 45 minutes"
+#: includes/class-pigee-sp-courier.php:118
+msgid "%1$s (local courier, %2$s)"
+msgstr ""
+
+#. translators: %s: courier business name
+#: includes/class-pigee-sp-courier.php:118
+msgid "%s (local courier)"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:162
+msgid "That courier price has run out. Please choose your delivery option again."
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:204
+msgid "waiting for the shopper to pay (the courier has not been told yet)"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:205
+msgid "being offered to the courier"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:206
+msgid "booked with the courier"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:207
+msgid "no courier took it: Pigee support has been told"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:208
+msgid "cancelled"
+msgstr ""
+
+#. translators: 1: courier business name, 2: where the booking has got to
+#: includes/class-pigee-sp-courier.php:245
+msgid "Local courier %1$s: %2$s"
+msgstr ""
+
+#. translators: %s: the courier job reference
+#: includes/class-pigee-sp-courier.php:248
+msgid "(job %s)"
+msgstr ""
+
+#. translators: %s: merchant name
+#: includes/class-pigee-sp-courier.php:285
+msgid "Download label: %s"
+msgstr ""
+
+#. translators: %s: merchant name
+#: includes/class-pigee-sp-courier.php:285
+msgid "Download label"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:311
+msgid "The label is not ready yet. Labels are made once the order is paid and booked. Please try again shortly."
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:311
+msgid "Label"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:338
+msgid "The invite was sent again."
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:340
+msgid "The invite could not be sent. Please try again later."
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:355
+msgid "Mobile money or bank (ScriPay)"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:356
+msgid "Bank account (Stripe)"
+msgstr ""
+
+#: includes/class-pigee-sp-courier.php:357
+msgid "Paid by Pigee by hand"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:25
+msgid "Shoppers pay on a secure Pigee payment page. Pigee chooses the best way to take the payment for the currency and country."
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:33
+#: includes/class-pigee-sp-gateway.php:58
+msgid "Pay securely with Pigee."
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:45
+msgid "Enable/Disable"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:46
+msgid "Enable Pigee Pay"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:51
+msgid "Title"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:56
+msgid "Description"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:94
+msgid "How would you like to pay?"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:104
+#: assets/js/blocks-payment.js:107
+msgid "Mobile money number"
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:104
+#: assets/js/blocks-payment.js:120
+msgid "We send a request to this phone. You enter your PIN there to pay."
+msgstr ""
+
+#: includes/class-pigee-sp-gateway.php:137
+#: assets/js/blocks-payment.js:66
+msgid "Please enter the mobile money number to pay from."
+msgstr ""
+
+#: includes/class-pigee-sp-insurance.php:123
+msgid "Please accept the insurance terms to add insurance."
+msgstr ""
+
+#: includes/class-pigee-sp-insurance.php:134
+msgid "Insurance could not be added. You can still order without it."
+msgstr ""
+
+#. translators: %s: insurance level name
+#: includes/class-pigee-sp-insurance.php:152
+msgid "Delivery insurance (%s)"
+msgstr ""
+
+#: includes/class-pigee-sp-insurance.php:193
+#: assets/js/blocks-insurance.js:34
+msgid "Delivery insurance"
+msgstr ""
+
+#: includes/class-pigee-sp-insurance.php:194
+#: assets/js/blocks-insurance.js:24
+msgid "No cover"
+msgstr ""
+
+#. translators: %s: link to the insurance terms
+#: includes/class-pigee-sp-insurance.php:203
+msgid "I accept the <a href=\"%s\" target=\"_blank\" rel=\"noopener noreferrer\">insurance terms</a>"
+msgstr ""
+
+#: includes/class-pigee-sp-insurance.php:205
+#: assets/js/blocks-insurance.js:30
+msgid "I accept the insurance terms"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:61
+#: assets/js/dashboard-block.js:5
+msgid "Pigee merchant dashboard"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:196
+msgid "Your basket has items from more than one seller. Please check out one seller at a time for now."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:381
+msgid "Estimated (not paid yet)"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:382
+msgid "Paid, not yet available"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:383
+msgid "Waiting for Pigee to release it"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:384
+msgid "In the Pigee wallet"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:385
+msgid "Refunded or cancelled"
+msgstr ""
+
+#. translators: %s: date
+#: includes/class-pigee-sp-marketplace.php:391
+msgid "Available on %s"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:405
+#: includes/view-merchant-dashboard.php:57
+msgid "Items"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:406
+msgid "Delivery charged to shopper"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:407
+#: includes/view-merchant-dashboard.php:59
+msgid "Delivery cost"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:408
+msgid "Insurance"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:409
+msgid "Tax"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:410
+#: includes/view-merchant-dashboard.php:61
+msgid "Marketplace fee"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:411
+#: includes/view-merchant-dashboard.php:62
+msgid "Pigee payment fee"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:412
+msgid "Receives"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:414
+msgid "Who"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:418
+#: includes/view-merchant-dashboard.php:64
+msgid "When"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:422
+#: includes/view-admin-page.php:196
+msgid "Merchant"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:424
+msgid "Marketplace"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:452
+msgid "No breakdown for this order yet. It appears once the order has been sent to Pigee for payment."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:490
+msgid "Pigee could not make this refund: "
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:490
+msgid "no answer. Please contact Pigee support."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:492
+msgid "Refunded through Pigee: the money is on its way back to the shopper's card."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:494
+msgid "Refund recorded at Pigee (manual): mobile money cannot be sent back automatically, so Pigee support sends the money back to the shopper."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:496
+msgid "Refund recorded at Pigee (manual): Pigee support sends the money back to the shopper."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:524
+msgid "This refund does not say which products it is for, so Pigee cannot tell which merchant it belongs to. Please refund by product line, or contact Pigee support."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:549
+msgid "The refund could not be recorded at Pigee. Please contact Pigee support."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:551
+msgid "Refund recorded at Pigee: the money is on its way back to the shopper, and the merchant's share was reduced."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:553
+msgid "Refund recorded at Pigee: the merchant's share was reduced. Pigee support sends the money back to the shopper."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:660
+msgid "Example parcel"
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:698
+msgid "No prices could be found for your pickup address. Please check it and try again."
+msgstr ""
+
+#: includes/class-pigee-sp-marketplace.php:805
+msgid "Please sign in with your merchant account to see this page."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:244
+msgid "Pigee Pay needs a Pigee delivery option on the order. Please choose one and try again."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:250
+#: includes/class-pigee-sp-orders.php:387
+msgid "This order is collected from more than one address, which cannot be paid in one go yet. Please order from one seller at a time."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:255
+#: includes/class-pigee-sp-orders.php:346
+#: includes/class-pigee-sp-orders.php:385
+msgid "Pigee could not take this order: "
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:255
+#: includes/class-pigee-sp-orders.php:346
+#: includes/class-pigee-sp-orders.php:385
+msgid "no answer"
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:256
+msgid "We could not start the payment. Please choose your delivery option again and retry."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:262
+msgid "Pigee could not keep the courier for this order: "
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:332
+msgid "We could not start the payment. Please choose your delivery options again and retry."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:464
+msgid "Delivery sent to Pigee. Pigee will invoice the shop for the delivery price."
+msgstr ""
+
+#. translators: 1: amount paid, 2: currency, 3: order total
+#: includes/class-pigee-sp-orders.php:525
+msgid "Pigee reports a payment of %1$s %2$s, but the order total is %3$s. Please check before sending."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:530
+msgid "Payment confirmed by Pigee."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:637
+msgid "This order was already paid through Pigee. Cancelling it here does not refund the shopper: please ask Pigee support for the refund."
+msgstr ""
+
+#. translators: 1: courier name, 2: tracking number
+#: includes/class-pigee-sp-orders.php:654
+msgid "Tracking: %1$s %2$s"
+msgstr ""
+
+#. translators: %s: Pigee order reference
+#: includes/class-pigee-sp-orders.php:672
+msgid "Reference: %s"
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:674
+msgid "No tracking number yet."
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:677
+msgid "Shop"
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:683
+msgid "Open your Pigee account for delivery details"
+msgstr ""
+
+#: includes/class-pigee-sp-orders.php:685
+msgid "Pay the delivery invoice"
+msgstr ""
+
+#: includes/class-pigee-sp-pay-methods.php:47
+msgid "Card"
+msgstr ""
+
+#: includes/class-pigee-sp-pay-methods.php:161
+msgid "We could not send the payment request to that phone. Please check the number, or pay by card."
+msgstr ""
+
+#: includes/class-pigee-sp-pay-methods.php:274
+msgid "The payment did not go through."
+msgstr ""
+
+#: includes/class-pigee-sp-pay-methods.php:275
+msgid "We are checking this payment. You do not need to pay again; we will email you."
+msgstr ""
+
+#: includes/class-pigee-sp-pay-methods.php:278
+msgid "Check your phone"
+msgstr ""
+
+#. translators: 1: amount with currency, 2: the phone the request was sent to, for example "M-Pesa ••5678"
+#: includes/class-pigee-sp-pay-methods.php:280
+msgid "We sent a request for %1$s to %2$s. Enter your PIN on your phone to pay. This page updates by itself when the payment arrives."
+msgstr ""
+
+#. translators: 1: amount with currency, 2: the phone the request was sent to, for example "M-Pesa ••5678"
+#: includes/class-pigee-sp-pay-methods.php:280
+msgid "your phone"
+msgstr ""
+
+#: includes/class-pigee-sp-pay-methods.php:281
+msgid "Send it again, or pay another way"
+msgstr ""
+
+#: includes/class-pigee-sp-shipping-method.php:25
+msgid "Pigee delivery"
+msgstr ""
+
+#: includes/class-pigee-sp-shipping-method.php:26
+msgid "Live delivery prices from the Pigee network at checkout."
+msgstr ""
+
+#: includes/class-pigee-sp-shipping-method.php:30
+msgid "Name"
+msgstr ""
+
+#: includes/class-pigee-sp-shipping-method.php:32
+msgid "Shown to shoppers only when a courier has no name of its own."
+msgstr ""
+
+#: includes/class-pigee-sp-shipping-method.php:33
+#: includes/class-pigee-sp-shipping-method.php:37
+msgid "Delivery"
+msgstr ""
+
+#: includes/class-pigee-sp-shipping-method.php:188
+msgid "We could not price delivery to this address yet. Please check the address, or contact us and we will get you a price."
+msgstr ""
+
+#: includes/class-pigee-sp-vendor-adapters.php:55
+msgid "Pigee merchants (built in)"
+msgstr ""
+
+#. translators: %s: name of a multi-vendor plugin
+#: includes/class-pigee-sp-vendor-adapters.php:105
+msgid "%s (found, not yet supported)"
+msgstr ""
+
+#: includes/view-admin-page.php:31
+#: includes/view-merchant-dashboard.php:133
+msgid "Address line 1"
+msgstr ""
+
+#: includes/view-admin-page.php:32
+#: includes/view-merchant-dashboard.php:134
+msgid "Address line 2"
+msgstr ""
+
+#: includes/view-admin-page.php:33
+#: includes/view-merchant-dashboard.php:135
+msgid "Town or city"
+msgstr ""
+
+#: includes/view-admin-page.php:34
+#: includes/view-merchant-dashboard.php:136
+msgid "State or province code"
+msgstr ""
+
+#: includes/view-admin-page.php:35
+#: includes/view-merchant-dashboard.php:137
+msgid "Postcode"
+msgstr ""
+
+#: includes/view-admin-page.php:36
+msgid "Country code (2 letters)"
+msgstr ""
+
+#: includes/view-admin-page.php:42
+msgid "Saved. The connection to Pigee works."
+msgstr ""
+
+#: includes/view-admin-page.php:42
+msgid "Saved, but Pigee did not accept the API key. Please check it."
+msgstr ""
+
+#: includes/view-admin-page.php:52
+msgid "1. Connect your Pigee account"
+msgstr ""
+
+#: includes/view-admin-page.php:53
+msgid "Sign in at <a href=\"https://account.pigeepost.com/\" target=\"_blank\" rel=\"noopener noreferrer\">account.pigeepost.com</a>, open Connect, then Store, add this shop and copy its API key here."
+msgstr ""
+
+#: includes/view-admin-page.php:54
+msgid "API key"
+msgstr ""
+
+#: includes/view-admin-page.php:55
+msgid "Saved. Type a new key to replace it."
+msgstr ""
+
+#: includes/view-admin-page.php:57
+msgid "Pigee server"
+msgstr ""
+
+#: includes/view-admin-page.php:59
+msgid "Live"
+msgstr ""
+
+#: includes/view-admin-page.php:60
+msgid "Test server (no real deliveries or payments)"
+msgstr ""
+
+#: includes/view-admin-page.php:67
+msgid "Not connected yet."
+msgstr ""
+
+#: includes/view-admin-page.php:69
+msgid "Connected."
+msgstr ""
+
+#: includes/view-admin-page.php:71
+msgid "Pigee did not accept this key."
+msgstr ""
+
+#: includes/view-admin-page.php:74
+msgid "Save and test the connection"
+msgstr ""
+
+#: includes/view-admin-page.php:78
+msgid "2. Where your parcels are collected from"
+msgstr ""
+
+#: includes/view-admin-page.php:82
+#: includes/view-merchant-dashboard.php:144
+msgid "Pickup phone number (a local courier rings it when collecting)"
+msgstr ""
+
+#: includes/view-admin-page.php:86
+msgid "3. Your usual box"
+msgstr ""
+
+#: includes/view-admin-page.php:87
+msgid "Used for products that have no weight or size, so shoppers always get a delivery price."
+msgstr ""
+
+#: includes/view-admin-page.php:89
+msgid "Length (cm)"
+msgstr ""
+
+#: includes/view-admin-page.php:90
+msgid "Width (cm)"
+msgstr ""
+
+#: includes/view-admin-page.php:91
+msgid "Height (cm)"
+msgstr ""
+
+#: includes/view-admin-page.php:92
+msgid "Weight (kg)"
+msgstr ""
+
+#: includes/view-admin-page.php:97
+msgid "4. Switch on delivery and payments"
+msgstr ""
+
+#. translators: %d: number of shipping zones
+#: includes/view-admin-page.php:101
+msgid "Pigee delivery is in %d shipping zone."
+msgid_plural "Pigee delivery is in %d shipping zones."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/view-admin-page.php:103
+msgid "Shipping zones"
+msgstr ""
+
+#: includes/view-admin-page.php:105
+msgid "Add Pigee delivery to every shipping zone that does not have it"
+msgstr ""
+
+#: includes/view-admin-page.php:106
+msgid "Take payments with Pigee Pay (for orders that use Pigee delivery)"
+msgstr ""
+
+#: includes/view-admin-page.php:108
+msgid "Pigee Pay is not available for this shop on the Pigee server yet. Delivery prices work."
+msgstr ""
+
+#: includes/view-admin-page.php:113
+msgid "Local couriers"
+msgstr ""
+
+#: includes/view-admin-page.php:115
+msgid "Local courier settings appear here once your Pigee account is connected and Pigee offers local couriers for your shop."
+msgstr ""
+
+#: includes/view-admin-page.php:118
+msgid "Show local courier prices at checkout (same-day and local delivery by Pigee Courier businesses)"
+msgstr ""
+
+#: includes/view-admin-page.php:119
+msgid "Deliver with my own Pigee Courier"
+msgstr ""
+
+#. translators: %s: courier business name
+#: includes/view-admin-page.php:124
+msgid "Linked to: %s"
+msgstr ""
+
+#: includes/view-admin-page.php:127
+msgid "Unlink this courier"
+msgstr ""
+
+#: includes/view-admin-page.php:129
+msgid "No courier linked yet. Your courier code is on the Store Connect page of your Pigee Courier account."
+msgstr ""
+
+#: includes/view-admin-page.php:131
+msgid "Courier code"
+msgstr ""
+
+#: includes/view-admin-page.php:131
+msgid "Leave empty to keep the linked courier"
+msgstr ""
+
+#: includes/view-admin-page.php:132
+msgid "When a shopper's address can be reached by a local courier"
+msgstr ""
+
+#: includes/view-admin-page.php:138
+msgid "A courier is only told about a delivery after the shopper has paid."
+msgstr ""
+
+#: includes/view-admin-page.php:143
+msgid "5. Marketplace mode (optional)"
+msgstr ""
+
+#: includes/view-admin-page.php:144
+msgid "For a shop that sells for several merchants. Pigee takes the payment, keeps its payment fee, and pays your fee and each merchant's share into their Pigee wallets. Leave this off for a single shop."
+msgstr ""
+
+#: includes/view-admin-page.php:145
+msgid "This shop is a marketplace"
+msgstr ""
+
+#. translators: 1: percent, 2: fixed amount, 3: currency code
+#: includes/view-admin-page.php:155
+msgid "Pigee's payment fee on each order: %1$s%% of the amount paid plus %2$s %3$s."
+msgstr ""
+
+#: includes/view-admin-page.php:160
+msgid "For now a shopper checks out one merchant's items at a time."
+msgstr ""
+
+#: includes/view-admin-page.php:162
+msgid "Your fee on each merchant's items (%)"
+msgstr ""
+
+#: includes/view-admin-page.php:163
+msgid "plus a fixed amount"
+msgstr ""
+
+#: includes/view-admin-page.php:165
+msgid "per order"
+msgstr ""
+
+#: includes/view-admin-page.php:166
+msgid "per item"
+msgstr ""
+
+#: includes/view-admin-page.php:168
+msgid "Who pays Pigee's payment fee"
+msgstr ""
+
+#: includes/view-admin-page.php:170
+#: includes/view-admin-page.php:177
+msgid "The merchant"
+msgstr ""
+
+#: includes/view-admin-page.php:171
+#: includes/view-admin-page.php:176
+msgid "The marketplace (you)"
+msgstr ""
+
+#: includes/view-admin-page.php:172
+msgid "Half each"
+msgstr ""
+
+#: includes/view-admin-page.php:174
+msgid "Tax on the order goes to"
+msgstr ""
+
+#: includes/view-admin-page.php:179
+msgid "A merchant's share becomes available"
+msgstr ""
+
+#: includes/view-admin-page.php:181
+msgid "When the shopper pays"
+msgstr ""
+
+#: includes/view-admin-page.php:182
+msgid "When the order is delivered"
+msgstr ""
+
+#: includes/view-admin-page.php:183
+msgid "A number of days after delivery"
+msgstr ""
+
+#: includes/view-admin-page.php:185
+msgid "Days"
+msgstr ""
+
+#: includes/view-admin-page.php:187
+msgid "A different fee for a product category"
+msgstr ""
+
+#: includes/view-admin-page.php:194
+msgid "Merchants"
+msgstr ""
+
+#: includes/view-admin-page.php:196
+msgid "Status"
+msgstr ""
+
+#: includes/view-admin-page.php:196
+msgid "Own fee % (blank for yours)"
+msgstr ""
+
+#: includes/view-admin-page.php:196
+msgid "Own fixed fee"
+msgstr ""
+
+#: includes/view-admin-page.php:196
+msgid "Pigee wallet"
+msgstr ""
+
+#: includes/view-admin-page.php:196
+msgid "Paid out by"
+msgstr ""
+
+#: includes/view-admin-page.php:196
+msgid "Pays domestic delivery"
+msgstr ""
+
+#: includes/view-admin-page.php:206
+msgid "Waiting for approval"
+msgstr ""
+
+#: includes/view-admin-page.php:207
+msgid "Approved"
+msgstr ""
+
+#: includes/view-admin-page.php:208
+msgid "Suspended"
+msgstr ""
+
+#: includes/view-admin-page.php:215
+msgid "Linked"
+msgstr ""
+
+#: includes/view-admin-page.php:217
+msgid "The merchant has not agreed yet (they do this on their dashboard)"
+msgstr ""
+
+#. translators: 1: how many times the invite was sent, 2: date it was last sent
+#: includes/view-admin-page.php:222
+msgid "Invited %1$d time, last on %2$s. Their share is held until they sign up."
+msgid_plural "Invited %1$d times, last on %2$s. Their share is held until they sign up."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/view-admin-page.php:224
+msgid "No Pigee account with this email yet: their share is held until they sign up at account.pigeepost.com"
+msgstr ""
+
+#: includes/view-admin-page.php:226
+msgid "Resend invite"
+msgstr ""
+
+#: includes/view-admin-page.php:231
+msgid "Yes"
+msgstr ""
+
+#: includes/view-admin-page.php:231
+msgid "No"
+msgstr ""
+
+#: includes/view-admin-page.php:236
+msgid "Add a merchant by email (they get a WordPress account and choose their own password)"
+msgstr ""
+
+#: includes/view-admin-page.php:239
+msgid "Open the merchant dashboard page"
+msgstr ""
+
+#: includes/view-admin-page.php:241
+msgid "Create the merchant dashboard page"
+msgstr ""
+
+#: includes/view-admin-page.php:243
+msgid "Download this month's statement for all merchants (CSV)"
+msgstr ""
+
+#: includes/view-admin-page.php:251
+msgid "Merchants come from: "
+msgstr ""
+
+#: includes/view-admin-page.php:256
+msgid "Write a debug log (WooCommerce > Status > Logs). Names, addresses, emails, phone numbers and keys are never written."
+msgstr ""
+
+#: includes/view-admin-page.php:257
+#: includes/view-merchant-dashboard.php:157
+msgid "Save"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:47
+msgid "Your merchant account is waiting for the marketplace to approve it."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:50
+msgid "Your orders"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:52
+msgid "No orders yet."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:56
+msgid "Order"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:58
+msgid "Delivery paid by shopper"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:60
+msgid "Delivery paid by you"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:63
+msgid "You receive"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:90
+msgid "Statement"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:92
+msgid "From"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:93
+msgid "To"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:94
+msgid "Show"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:95
+msgid "Download as CSV"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:104
+msgid "Nothing was paid in this period."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:109
+msgid "Your products"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:111
+msgid "No products are linked to you yet. The marketplace links products to merchants."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:119
+msgid "(no weight or size: the default box is used for delivery prices)"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:126
+msgid "Your delivery settings"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:130
+msgid "Pickup address (where couriers collect your parcels)"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:138
+msgid "Country code (2 letters, for example ZA)"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:147
+msgid "I agree that my name and email address are shared with Pigee, so Pigee can pay my share of each sale into my Pigee wallet. If I have no Pigee account yet, I will create one with this email address."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:149
+msgid "Free delivery in your own country"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:150
+msgid "If you switch this on, shoppers in your country pay nothing for delivery and the delivery price is taken out of your share of each sale. Every order shows you the exact amount."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:151
+msgid "Show me typical delivery prices from my pickup address"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:153
+msgid "I pay domestic delivery for my shoppers"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:154
+msgid "I have seen the typical prices above and accept that the real delivery price of each order is taken out of my share."
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:155
+msgid "The most I will pay per order (0 for no limit; above it the shopper pays the difference)"
+msgstr ""
+
+#: includes/view-merchant-dashboard.php:156
+msgid "Only for baskets of at least (0 for any basket)"
+msgstr ""
+
+#: assets/js/dashboard-block.js:9
+msgid "Pigee merchant dashboard: signed-in merchants see their orders, products, statement and delivery settings here."
 msgstr ""
