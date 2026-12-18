@@ -3,7 +3,7 @@
  * Plugin Name: Pigee Shipping & Payments
  * Plugin URI: https://www.pigeepost.com/
  * Description: Live delivery prices, payments and an optional marketplace mode for WooCommerce, through your Pigee account.
- * Version: 2.0.0
+ * Version: 2.0.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Requires Plugins: woocommerce
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'PIGEE_SP_VERSION', '2.0.0' );
+define( 'PIGEE_SP_VERSION', '2.0.1' );
 define( 'PIGEE_SP_FILE', __FILE__ );
 define( 'PIGEE_SP_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PIGEE_SP_URL', plugin_dir_url( __FILE__ ) );

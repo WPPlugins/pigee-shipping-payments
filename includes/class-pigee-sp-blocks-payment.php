@@ -68,6 +68,9 @@ final class Pigee_SP_Blocks_Payment extends AbstractPaymentMethodType {
 			'methods'     => $available ? Pigee_SP_Pay_Methods::methods( Pigee_SP_Pay_Methods::shopper_country() ) : Pigee_SP_Pay_Methods::card_only(),
 			'methodsUrl'  => esc_url_raw( rest_url( 'pigee-sp/v1/methods' ) ),
 			'supports'    => array( 'products' ),
+			// 2.0.1: the lines shown while no Pigee delivery is chosen, and the delivery method's id.
+			'deliveryId'  => Pigee_SP_Orders::METHOD,
+			'gap'         => Pigee_SP_Gateway::gap_messages(),
 		);
 	}
 }

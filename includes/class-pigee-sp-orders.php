@@ -32,6 +32,16 @@ class Pigee_SP_Orders {
 		add_action( 'woocommerce_email_order_meta', array( __CLASS__, 'email_tracking' ), 20, 3 );
 		add_action( 'woocommerce_before_checkout_form', array( __CLASS__, 'no_rate_notice' ) );
 		add_action( 'woocommerce_before_cart', array( __CLASS__, 'no_rate_notice' ) );
+		// When no courier could price the address: our plain words instead of WooCommerce's
+		// "No shipping options", on the classic checkout and cart and in the Checkout block.
+		add_filter( 'woocommerce_no_shipping_available_html', array( __CLASS__, 'no_rate_html' ) );
+		add_filter( 'woocommerce_cart_no_shipping_available_html', array( __CLASS__, 'no_rate_html' ) );
+		if ( did_action( 'woocommerce_blocks_loaded' ) ) {
+			self::no_rate_store_api();
+		} else {
+			add_action( 'woocommerce_blocks_loaded', array( __CLASS__, 'no_rate_store_api' ) );
+		}
+		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'no_rate_script' ) );
 		add_action( 'save_post_product', array( __CLASS__, 'product_saved' ) );
 	}
 
@@ -725,6 +735,58 @@ class Pigee_SP_Orders {
 		if ( '' !== $message && ! wc_has_notice( $message, 'notice' ) ) {
 			wc_add_notice( $message, 'notice' );
 		}
+	}
+
+	/**
+	 * The message Pigee gave when no courier could price the shopper's address, or ''.
+	 *
+	 * @return string
+	 */
+	public static function no_rate_message() {
+		return WC()->session ? (string) WC()->session->get( 'pigee_sp_no_rate', '' ) : '';
+	}
+
+	/**
+	 * Classic checkout and cart: Pigee's message in place of "No shipping options".
+	 *
+	 * @param string $html WooCommerce's text.
+	 * @return string
+	 */
+	public static function no_rate_html( $html ) {
+		$message = self::no_rate_message();
+		return '' !== $message ? '<p>' . esc_html( $message ) . '</p>' : $html;
+	}
+
+	/**
+	 * Checkout block: the message travels with the cart (extensions.pigee-delivery.no_rate).
+	 */
+	public static function no_rate_store_api() {
+		if ( ! function_exists( 'woocommerce_store_api_register_endpoint_data' ) ) {
+			return;
+		}
+		woocommerce_store_api_register_endpoint_data(
+			array(
+				'endpoint'      => 'cart',
+				'namespace'     => 'pigee-delivery',
+				'data_callback' => static function () {
+					return array( 'no_rate' => self::no_rate_message() );
+				},
+				'schema_type'   => ARRAY_A,
+			)
+		);
+	}
+
+	/**
+	 * Checkout and cart blocks: shows the message as a notice while no delivery option is offered.
+	 */
+	public static function no_rate_script() {
+		if ( ! function_exists( 'is_checkout' ) || ! ( is_checkout() || is_cart() ) ) {
+			return;
+		}
+		if ( ! has_block( 'woocommerce/checkout' ) && ! has_block( 'woocommerce/cart' ) ) {
+			return;
+		}
+		wp_enqueue_script( 'pigee-sp-blocks-no-rate', PIGEE_SP_URL . 'assets/js/blocks-no-rate.js', array( 'wp-data' ), PIGEE_SP_VERSION, true );
 	}
 
 	/**

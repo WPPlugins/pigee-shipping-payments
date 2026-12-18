@@ -69,18 +69,63 @@ class Pigee_SP_Gateway extends WC_Payment_Gateway {
 		if ( 'yes' !== $this->enabled || '' === (string) Pigee_SP_Settings::get( 'api_key' ) ) {
 			return false;
 		}
-		// The payment covers a Pigee delivery, so the basket must have one chosen.
-		if ( WC()->cart && ! is_admin() && ! is_wc_endpoint_url( 'order-pay' ) && ! Pigee_SP_Orders::cart_uses_pigee_delivery() ) {
+		// Nothing to deliver: there is no Pigee delivery for the payment to cover.
+		if ( WC()->cart && ! is_admin() && ! is_wc_endpoint_url( 'order-pay' ) && ! WC()->cart->needs_shipping() ) {
 			return false;
 		}
+		// 2.0.1: Pigee Pay stays listed before a Pigee delivery is chosen (delivery_gap() says what is
+		// missing and the order is refused until it is there). Hiding it left the checkout saying
+		// "There are no payment methods available" before an address was even typed.
 		// Payments need the server to confirm them to this plugin (signed_callbacks).
 		return Pigee_SP_API::can( 'signed_callbacks' ) && parent::is_available();
+	}
+
+	/**
+	 * What is missing before Pigee Pay can take this basket: '' when a Pigee delivery is chosen.
+	 *
+	 * @return string
+	 */
+	public static function delivery_gap() {
+		if ( ! WC()->cart || is_wc_endpoint_url( 'order-pay' ) || ! WC()->cart->needs_shipping() || Pigee_SP_Orders::cart_uses_pigee_delivery() ) {
+			return '';
+		}
+		$messages = self::gap_messages();
+		$customer = WC()->customer;
+		if ( ! $customer || ! $customer->get_shipping_country() || ( ! $customer->get_shipping_postcode() && ! $customer->get_shipping_city() ) ) {
+			return $messages['address'];
+		}
+		$packages = WC()->shipping() ? (array) WC()->shipping()->get_packages() : array();
+		foreach ( $packages as $package ) {
+			foreach ( isset( $package['rates'] ) ? (array) $package['rates'] : array() as $rate ) {
+				if ( is_object( $rate ) && Pigee_SP_Orders::METHOD === $rate->get_method_id() ) {
+					return $messages['choose'];
+				}
+			}
+		}
+		return $messages['none'];
+	}
+
+	/**
+	 * The three lines shown under Pigee Pay while no Pigee delivery is chosen.
+	 *
+	 * @return array
+	 */
+	public static function gap_messages() {
+		return array(
+			'address' => __( 'Enter your delivery address to see delivery options.', 'pigee-shipping-payments' ),
+			'choose'  => __( 'Choose a Pigee delivery option above to pay with Pigee Pay.', 'pigee-shipping-payments' ),
+			'none'    => __( 'There is no Pigee delivery option for this address yet, so Pigee Pay cannot be used. Please check the address or contact us.', 'pigee-shipping-payments' ),
+		);
 	}
 
 	/**
 	 * The ways to pay, by name: M-Pesa or mobile money where Pigee offers it, then card.
 	 */
 	public function payment_fields() {
+		$gap = self::delivery_gap();
+		if ( '' !== $gap ) {
+			echo '<p class="pigee-sp-gap" role="status"><strong>' . esc_html( $gap ) . '</strong></p>';
+		}
 		if ( $this->description ) {
 			echo '<p>' . wp_kses_post( $this->description ) . '</p>';
 		}
@@ -127,11 +172,17 @@ class Pigee_SP_Gateway extends WC_Payment_Gateway {
 	}
 
 	/**
-	 * A mobile money payment needs the number to send the request to.
+	 * A Pigee delivery must be chosen, and a mobile money payment needs the number to send the request to.
 	 *
 	 * @return bool
 	 */
 	public function validate_fields() {
+		// No Pigee delivery chosen: the order is refused with the line the shopper already saw.
+		$gap = self::delivery_gap();
+		if ( '' !== $gap ) {
+			wc_add_notice( $gap, 'error' );
+			return false;
+		}
 		list( $method, $phone ) = $this->picked();
 		if ( $method['needs_phone'] && strlen( preg_replace( '/\D/', '', $phone ) ) < 9 ) {
 			wc_add_notice( __( 'Please enter the mobile money number to pay from.', 'pigee-shipping-payments' ), 'error' );

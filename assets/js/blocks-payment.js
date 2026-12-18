@@ -21,6 +21,33 @@
 		var p = useState( '' );
 		var phone = p[ 0 ];
 		var setPhone = p[ 1 ];
+		// 2.0.1: what is missing before Pigee Pay can be used ('' when a Pigee delivery is chosen).
+		var gap = '';
+		var sd = props.shippingData || null;
+		var gaps = settings.gap || {};
+		if ( sd && sd.needsShipping ) {
+			var addr = sd.shippingAddress || {};
+			var packages = sd.shippingRates || [];
+			var offered = false;
+			var chosenAll = packages.length > 0;
+			packages.forEach( function ( pack ) {
+				var picked = false;
+				( pack.shipping_rates || [] ).forEach( function ( rate ) {
+					if ( rate.method_id === settings.deliveryId ) {
+						offered = true;
+						picked = picked || !! rate.selected;
+					}
+				} );
+				chosenAll = chosenAll && picked;
+			} );
+			if ( ! chosenAll ) {
+				if ( ! addr.country || ( ! addr.postcode && ! addr.city ) ) {
+					gap = gaps.address || '';
+				} else {
+					gap = ( offered ? gaps.choose : gaps.none ) || '';
+				}
+			}
+		}
 		var current = null;
 		methods.forEach( function ( method ) {
 			if ( method.id === chosen ) {
@@ -62,6 +89,9 @@
 				}
 				return props.eventRegistration.onPaymentSetup( function () {
 					var types = props.emitResponse ? props.emitResponse.responseTypes : { SUCCESS: 'success', ERROR: 'error' };
+					if ( gap ) {
+						return { type: types.ERROR, message: gap };
+					}
 					if ( current && current.needs_phone && ! phone.replace( /\D/g, '' ) ) {
 						return { type: types.ERROR, message: __( 'Please enter the mobile money number to pay from.', 'pigee-shipping-payments' ) };
 					}
@@ -71,7 +101,7 @@
 					};
 				} );
 			},
-			[ current ? current.id : '', phone ]
+			[ current ? current.id : '', phone, gap ]
 		);
 
 		var rows = methods.map( function ( method ) {
@@ -95,6 +125,7 @@
 		return el(
 			'div',
 			{ className: 'pigee-sp-methods' },
+			gap ? el( 'p', { className: 'pigee-sp-gap', role: 'status' }, el( 'strong', null, gap ) ) : null,
 			settings.description ? el( 'p', null, decode( settings.description ) ) : null,
 			methods.length > 1 ? rows : null,
 			current && current.needs_phone

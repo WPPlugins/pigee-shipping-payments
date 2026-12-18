@@ -4,7 +4,7 @@ Tags: shipping, payments, delivery, marketplace, woocommerce
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -122,6 +122,10 @@ Into their Pigee wallet, from which they ask for a payout. The setup page shows 
 
 == Changelog ==
 
+= 2.0.1 =
+* Fix: Pigee Pay now stays listed at checkout before a delivery option is chosen, with a line saying what to do next, in place of "There are no payment methods available". An order still needs a Pigee delivery option to be paid.
+* Fix: when delivery cannot be priced for an address, the shopper sees a clear Pigee message in the classic and block checkout.
+
 = 2.0.0 =
 * New: marketplace mode (merchants, fees, free domestic delivery paid by the merchant, who gets what on every order, statements).
 * New: in marketplace mode a shopper can buy from several merchants and pay once. Each merchant's parcel is collected from their own address, and nothing is booked until the payment is confirmed.
@@ -147,6 +151,9 @@ Into their Pigee wallet, from which they ask for a payout. The setup page shows 
 * First release on WordPress.org.
 
 == Upgrade Notice ==
+
+= 2.0.1 =
+Pigee Pay no longer disappears from the checkout before a delivery option is chosen.
 
 = 2.0.0 =
 Security fixes for payments and insurance, shipping zones, order storage (HPOS) support and an optional marketplace mode. Your settings are kept.
